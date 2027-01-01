@@ -926,45 +926,84 @@
   ];
   let compStepIdx = 0;
 
+  const metaByTab = {
+    builder: {
+      eyebrow: '01 · School Builder',
+      badge: 'Core Differentiator',
+      summary: 'One central multi-tenant platform powering three independently branded school experiences with custom modules and navigation.',
+    },
+    workflow: {
+      eyebrow: '02 · No-Code Workflow Builder',
+      badge: 'Automation Engine',
+      summary: 'Connect triggers, updates, notifications, and admin visibility visually — enabling schools to automate processes without developers.',
+    },
+    family: {
+      eyebrow: '03 · Unified Family Account',
+      badge: 'Parent Experience',
+      summary: 'One verified parent login connected to multiple children across the same or different schools, strictly governed by authorized linking.',
+    },
+    ai: {
+      eyebrow: '04 · AI School Assistant',
+      badge: 'Proposed Future AI',
+      summary: 'Multilingual Gujarati, Hindi, and English assistant grounded solely in approved school information with student privacy enforced by RBAC.',
+    },
+    forms: {
+      eyebrow: '05 · Dynamic Forms & Complaint Engine',
+      badge: 'Process Builder',
+      summary: 'Visual form schemas connected to department assignment, configurable SLA deadlines, escalation rules, and audit trails.',
+    },
+  };
+
+  function animateStage() {
+    if (typeof gsap !== 'undefined') {
+      gsap.fromTo(
+        diffStage,
+        { opacity: 0, y: 14, rotateX: 3 },
+        { opacity: 1, y: 0, rotateX: 0, duration: 0.42, ease: 'power2.out' }
+      );
+    }
+  }
+
   function renderDiff(tab) {
-    document.querySelectorAll('.diff-tab').forEach((b) => {
-      b.classList.toggle('active', b.getAttribute('data-diff') === tab);
+    document.querySelectorAll('.diff-vitem').forEach((b) => {
+      const isAct = b.getAttribute('data-diff') === tab;
+      b.classList.toggle('active', isAct);
+      b.setAttribute('aria-pressed', String(isAct));
     });
 
+    const meta = metaByTab[tab];
+    const eyebrowEl = document.getElementById('diff-stage-eyebrow');
+    const badgeEl = document.getElementById('diff-stage-badge');
+    const summaryEl = document.getElementById('diff-stage-summary');
+    if (eyebrowEl && meta) eyebrowEl.textContent = meta.eyebrow;
+    if (badgeEl && meta) badgeEl.textContent = meta.badge;
+    if (summaryEl && meta) summaryEl.textContent = meta.summary;
+
     if (tab === 'builder') {
-      const sc = builderSchools[bSchoolIdx];
+      const activeSc = builderSchools[bSchoolIdx];
       diffStage.innerHTML = `
-        <div class="diff-split">
-          <div>
-            <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--gold-soft);letter-spacing:0.14em;text-transform:uppercase;">01 · School Builder</div>
-            <h3 style="font-family:var(--font-display);font-size:2.1rem;font-weight:500;margin:6px 0 8px;">Every School Builds Its Own Digital Experience.</h3>
-            <p style="font-size:0.9rem;opacity:0.84;margin-bottom:14px;">Switch school presets and customize app branding colors live. All three fictional schools run on one shared core platform.</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-              ${builderSchools.map((s, i) => `<button type="button" class="lang-btn ${i === bSchoolIdx ? 'active' : ''}" data-bschool="${i}">${s.name.split(' ')[0]}</button>`).join('')}
-            </div>
-            <div style="font-family:var(--font-mono);font-size:0.64rem;opacity:0.75;text-transform:uppercase;">App Brand Accent</div>
-            <div class="swatch-row">
-              ${bSwatches.map((c) => `<button type="button" class="color-swatch-btn ${c === bColor ? 'active' : ''}" data-bcolor="${c}" style="background:${c}" aria-label="Brand color ${c}"></button>`).join('')}
-            </div>
-            <div class="custom-axes" style="margin-top:16px;">
-              <span class="axis-chip" style="color:var(--ivory);border-color:var(--ivory-hairline);background:rgba(244,240,231,0.08);">Logo & Branding</span>
-              <span class="axis-chip" style="color:var(--ivory);border-color:var(--ivory-hairline);background:rgba(244,240,231,0.08);">Dashboard</span>
-              <span class="axis-chip" style="color:var(--ivory);border-color:var(--ivory-hairline);background:rgba(244,240,231,0.08);">Nav Menu</span>
-              <span class="axis-chip" style="color:var(--ivory);border-color:var(--ivory-hairline);background:rgba(244,240,231,0.08);">Permissions</span>
-              <span class="axis-chip" style="color:var(--ivory);border-color:var(--ivory-hairline);background:rgba(244,240,231,0.08);">Notifications</span>
-            </div>
+        <div class="sb-hub-scene">
+          <div class="sb-core-pill">Central SmartSchool 360 Core Platform</div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gold);letter-spacing:0.14em;">↙ &nbsp;&nbsp;&nbsp;&nbsp; ↓ &nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+          <div class="sb-schools-3d">
+            ${builderSchools
+              .map(
+                (s, i) => `
+                <button type="button" class="sb-school-card ${i === bSchoolIdx ? 'active' : ''}" data-bschool="${i}">
+                  <div class="sb-card-bar" style="background:${i === bSchoolIdx ? bColor : s.color};"></div>
+                  <strong>${s.name}</strong>
+                  <small>${s.board}</small>
+                  <div class="sb-mod-tags">
+                    ${s.menu.slice(0, 4).map((m) => `<span>${m}</span>`).join('')}
+                  </div>
+                </button>`
+              )
+              .join('')}
           </div>
-          <div class="builder-preview-shell">
-            <div class="builder-brand-bar" style="background:${bColor}">
-              <div><strong style="display:block;font-size:0.98rem;">${sc.name}</strong><small style="opacity:0.8;font-size:0.7rem;">${sc.board} · DEMO Preview</small></div>
-              <span style="font-family:var(--font-mono);font-size:0.62rem;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,0.2);">LIVE THEME</span>
-            </div>
-            <div style="font-family:var(--font-mono);font-size:0.64rem;text-transform:uppercase;color:var(--charcoal-muted);margin-bottom:8px;">Configured Navigation Menu</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
-              ${sc.menu.map((m) => `<span style="padding:7px 12px;border-radius:8px;background:#FFFFFF;border:1px solid var(--dark-hairline);font-size:0.8rem;font-weight:600;color:${bColor};">${m}</span>`).join('')}
-            </div>
-            <div style="padding:12px 14px;border-radius:10px;background:rgba(16,43,39,0.06);font-size:0.78rem;color:var(--charcoal-muted);">
-              Same underlying codebase · Independent logo, colors, dashboard widgets, academic structure, and notification preferences.
+          <div style="width:100%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:8px;padding:12px 16px;border-radius:12px;background:rgba(244,240,231,0.06);border:1px solid var(--ivory-hairline);">
+            <span style="font-size:0.8rem;opacity:0.88;">Customize <strong style="color:var(--gold-soft)">${activeSc.name}</strong> Accent:</span>
+            <div class="swatch-row" style="margin-top:0;">
+              ${bSwatches.map((c) => `<button type="button" class="color-swatch-btn ${c === bColor ? 'active' : ''}" data-bcolor="${c}" style="background:${c}" aria-label="Brand color ${c}"></button>`).join('')}
             </div>
           </div>
         </div>`;
@@ -986,17 +1025,13 @@
       const nodes = wfFlows[wfKey];
       diffStage.innerHTML = `
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
-            <div>
-              <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--gold-soft);letter-spacing:0.14em;text-transform:uppercase;">02 · No-Code Workflow Builder</div>
-              <h3 style="font-family:var(--font-display);font-size:2.05rem;font-weight:500;">Automate School Operations Without Developers.</h3>
-            </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <span style="font-size:0.86rem;opacity:0.82;">Select a template & click any node to inspect:</span>
             <div class="lang-pill-row">
-              <button type="button" class="lang-btn ${wfKey === 'absent' ? 'active' : ''}" data-wf="absent">Absence Automation</button>
-              <button type="button" class="lang-btn ${wfKey === 'homework' ? 'active' : ''}" data-wf="homework">Homework Automation</button>
+              <button type="button" class="lang-btn ${wfKey === 'absent' ? 'active' : ''}" data-wf="absent">Absence Flow</button>
+              <button type="button" class="lang-btn ${wfKey === 'homework' ? 'active' : ''}" data-wf="homework">Homework Flow</button>
             </div>
           </div>
-          <p style="font-size:0.88rem;opacity:0.82;margin-bottom:14px;">Click any workflow node below to inspect its automated trigger or action.</p>
           <div class="wf-builder-nodes">
             ${nodes
               .map(
@@ -1008,8 +1043,8 @@
               )
               .join('')}
           </div>
-          <div style="margin-top:20px;padding:18px 20px;border-radius:14px;background:rgba(200,169,106,0.12);border:1px solid var(--gold-hairline);">
-            <div style="font-family:var(--font-mono);font-size:0.64rem;color:var(--gold-soft);text-transform:uppercase;">Selected Node Purpose · 0${wfNodeIdx + 1}</div>
+          <div style="margin-top:22px;padding:18px 20px;border-radius:14px;background:rgba(200,169,106,0.12);border:1px solid var(--gold-hairline);">
+            <div style="font-family:var(--font-mono);font-size:0.64rem;color:var(--gold-soft);text-transform:uppercase;">Node 0${wfNodeIdx + 1} Purpose</div>
             <strong style="display:block;font-size:1.08rem;margin:4px 0;">${nodes[wfNodeIdx].t}</strong>
             <p style="font-size:0.86rem;opacity:0.88;">${nodes[wfNodeIdx].d}</p>
           </div>
@@ -1031,11 +1066,10 @@
     } else if (tab === 'family') {
       const ch = familyChildren[famIdx];
       diffStage.innerHTML = `
-        <div>
-          <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--gold-soft);letter-spacing:0.14em;text-transform:uppercase;">03 · Unified Family Account</div>
-          <h3 style="font-family:var(--font-display);font-size:2.05rem;font-weight:500;margin:6px 0 8px;">One Family. Multiple Children. One Connected Experience.</h3>
-          <p style="font-size:0.88rem;opacity:0.82;margin-bottom:16px;">Switch between children across the same or different schools from a single verified parent login.</p>
-          <div class="family-children-row">
+        <div class="fam-hub-wrap">
+          <div class="fam-parent-node">Unified Parent Account · Single Verified Login</div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--gold);letter-spacing:0.14em;">↙ &nbsp;&nbsp;&nbsp;&nbsp; ↓ &nbsp;&nbsp;&nbsp;&nbsp; ↘</div>
+          <div class="family-children-row" style="width:100%;margin-bottom:4px;">
             ${familyChildren
               .map(
                 (c, i) => `
@@ -1046,22 +1080,19 @@
               )
               .join('')}
           </div>
-          <div class="builder-preview-shell">
+          <div class="builder-preview-shell" style="width:100%;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-              <strong style="font-size:1rem;color:var(--forest);">${ch.label} · ${ch.school}</strong>
+              <strong style="font-size:0.98rem;color:var(--forest);">${ch.label} · ${ch.school}</strong>
               <span class="demo-badge">Authorized Link · DEMO</span>
             </div>
             <div class="admin-top-kpis">
-              <div class="kpi-tile"><small>Attendance</small><strong style="font-size:1.45rem;">${ch.att}</strong></div>
-              <div class="kpi-tile"><small>Homework</small><strong style="font-size:1.45rem;">${ch.hw}</strong></div>
-              <div class="kpi-tile"><small>Results</small><strong style="font-size:1.45rem;">${ch.res}</strong></div>
-              <div class="kpi-tile"><small>Fees</small><strong style="font-size:1.35rem;">${ch.fee}</strong></div>
+              <div class="kpi-tile"><small>Attendance</small><strong style="font-size:1.35rem;">${ch.att}</strong></div>
+              <div class="kpi-tile"><small>Homework</small><strong style="font-size:1.35rem;">${ch.hw}</strong></div>
+              <div class="kpi-tile"><small>Results</small><strong style="font-size:1.35rem;">${ch.res}</strong></div>
+              <div class="kpi-tile"><small>Fees</small><strong style="font-size:1.25rem;">${ch.fee}</strong></div>
             </div>
-            <p style="font-size:0.82rem;color:var(--charcoal-muted);margin-top:12px;"><strong>Latest School Update:</strong> ${ch.note}</p>
+            <p style="font-size:0.82rem;color:var(--charcoal-muted);margin-top:12px;"><strong>Latest Update:</strong> ${ch.note}</p>
           </div>
-          <p style="font-size:0.76rem;opacity:0.74;margin-top:12px;">
-            Privacy note: Cross-school visibility strictly requires authorized parent linking and tenant-level permissions per school policy.
-          </p>
         </div>`;
 
       diffStage.querySelectorAll('[data-child]').forEach((b) =>
@@ -1073,34 +1104,32 @@
     } else if (tab === 'ai') {
       const sample = aiSamples[aiLang];
       diffStage.innerHTML = `
-        <div class="diff-split">
-          <div>
-            <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--gold-soft);letter-spacing:0.14em;text-transform:uppercase;">04 · AI School Assistant (Proposed)</div>
-            <h3 style="font-family:var(--font-display);font-size:2.05rem;font-weight:500;margin:6px 0 8px;">Intelligence That Understands Every School.</h3>
-            <p style="font-size:0.88rem;opacity:0.84;margin-bottom:14px;">Multilingual support answering strictly from approved school information while protecting student privacy.</p>
-            <div class="lang-pill-row" style="margin-bottom:16px;">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div class="lang-pill-row">
               ${Object.entries(aiSamples)
                 .map(([k, v]) => `<button type="button" class="lang-btn ${k === aiLang ? 'active' : ''}" data-ailang="${k}">${v.label}</button>`)
                 .join('')}
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;">
-              <span class="badge-future">AI Notice Generation</span>
-              <span class="badge-future">Circular Translation</span>
-              <span class="badge-future">Homework Assistance</span>
-              <span class="badge-future">Performance Insights</span>
-              <span class="badge-future">Admin Reporting</span>
-            </div>
+            <span class="demo-badge">Authorized DEMO Data</span>
           </div>
           <div class="ai-chat-shell">
             <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--dark-hairline);padding-bottom:8px;">
-              <strong style="font-size:0.84rem;color:var(--forest);">✦ SmartSchool AI Assistant</strong>
-              <span class="demo-badge">Proposed · DEMO</span>
+              <strong style="font-size:0.86rem;color:var(--forest);">✦ SmartSchool AI Intelligence</strong>
+              <span class="badge-future" style="color:var(--terracotta-deep);border-color:rgba(200,120,85,0.4);">Proposed</span>
             </div>
             <div class="ai-bubble user">${sample.q}</div>
             <div class="ai-bubble bot">${sample.a}</div>
             <div style="font-size:0.72rem;color:var(--charcoal-muted);border-top:1px solid var(--dark-hairline);padding-top:8px;">
-              ✓ Grounded strictly in authorized school records · Student privacy enforced by RBAC
+              ✓ Answers only from approved school records · Student privacy protected
             </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;">
+            <span class="badge-future">AI Notice Generation</span>
+            <span class="badge-future">Circular Translation</span>
+            <span class="badge-future">Homework Assistance</span>
+            <span class="badge-future">Performance Insights</span>
+            <span class="badge-future">Admin Reporting</span>
           </div>
         </div>`;
 
@@ -1113,32 +1142,29 @@
     } else if (tab === 'forms') {
       const fields = formTemplates[formKey];
       diffStage.innerHTML = `
-        <div class="diff-split">
+        <div class="diff-split" style="gap:20px;">
           <div>
-            <div style="font-family:var(--font-mono);font-size:0.66rem;color:var(--gold-soft);letter-spacing:0.14em;text-transform:uppercase;">05 · Dynamic Form & Complaint Engine</div>
-            <h3 style="font-family:var(--font-display);font-size:2rem;font-weight:500;margin:6px 0 8px;">Every School Has Different Processes. Build Them Your Way.</h3>
+            <div style="font-family:var(--font-mono);font-size:0.64rem;color:var(--gold-soft);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Dynamic Form Schema</div>
             <div class="form-palette">
               ${Object.keys(formTemplates)
-                .map((fk) => `<button type="button" class="form-type-btn ${fk === formKey ? 'active' : ''}" data-ftype="${fk}">${fk} Form</button>`)
+                .map((fk) => `<button type="button" class="form-type-btn ${fk === formKey ? 'active' : ''}" data-ftype="${fk}">${fk}</button>`)
                 .join('')}
             </div>
-            <div style="font-family:var(--font-mono);font-size:0.62rem;color:var(--gold-soft);margin-bottom:8px;">Drag-and-Drop Schema Preview — ${formKey}</div>
-            ${fields.map((f, idx) => `<div class="form-field-chip"><span>⋮⋮ &nbsp; ${f}</span><span style="font-family:var(--font-mono);font-size:0.62rem;color:var(--charcoal-muted);">Field ${idx + 1}</span></div>`).join('')}
+            ${fields.map((f, idx) => `<div class="form-field-chip"><span>⋮⋮ &nbsp; ${f}</span><span style="font-family:var(--font-mono);font-size:0.62rem;color:var(--charcoal-muted);">F${idx + 1}</span></div>`).join('')}
           </div>
           <div>
-            <div style="font-family:var(--font-mono);font-size:0.64rem;color:var(--gold-soft);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;">Complaint Lifecycle (Click to trace)</div>
-            <div style="display:grid;gap:8px;">
+            <div style="font-family:var(--font-mono);font-size:0.64rem;color:var(--gold-soft);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">Complaint Escalation Flow</div>
+            <div style="display:grid;gap:7px;">
               ${complaintSteps
                 .map(
                   (cs, i) => `
-                  <button type="button" class="wf-bnode ${i === compStepIdx ? 'active' : ''}" data-cstep="${i}" style="display:flex;justify-content:space-between;align-items:center;text-align:left;padding:10px 14px;">
+                  <button type="button" class="wf-bnode ${i === compStepIdx ? 'active' : ''}" data-cstep="${i}" style="display:flex;justify-content:space-between;align-items:center;text-align:left;padding:9px 13px;">
                     <span><small style="display:inline;margin-right:8px;">0${i + 1}</small><strong>${cs}</strong></span>
-                    <span style="font-family:var(--font-mono);font-size:0.6rem;opacity:0.75;">${i === 0 ? 'SLA Starts' : i === 2 ? 'Escalate 48h' : i === 5 ? 'Audit Logged' : 'Tracked'}</span>
+                    <span style="font-family:var(--font-mono);font-size:0.58rem;opacity:0.78;">${i === 0 ? 'SLA Start' : i === 2 ? 'Escalate 48h' : i === 5 ? 'Audit Log' : 'Tracked'}</span>
                   </button>`
                 )
                 .join('')}
             </div>
-            <p style="font-size:0.76rem;opacity:0.76;margin-top:10px;">Includes configurable deadlines, escalation rules, and full resolution audit history.</p>
           </div>
         </div>`;
 
@@ -1155,10 +1181,37 @@
         })
       );
     }
+
+    animateStage();
   }
 
-  document.querySelectorAll('.diff-tab').forEach((btn) => {
+  const vItems = Array.from(document.querySelectorAll('.diff-vitem'));
+  vItems.forEach((btn, idx) => {
     btn.addEventListener('click', () => renderDiff(btn.getAttribute('data-diff')));
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        e.stopPropagation();
+        const nextIdx = (idx + (e.key === 'ArrowDown' ? 1 : -1) + vItems.length) % vItems.length;
+        vItems[nextIdx].focus();
+        renderDiff(vItems[nextIdx].getAttribute('data-diff'));
+      }
+    });
   });
+
+  // Subtle 3D tilt parallax on right stage
+  const rightStageEl = document.getElementById('diff-right-stage');
+  if (rightStageEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    rightStageEl.addEventListener('mousemove', (e) => {
+      const rect = rightStageEl.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) / rect.width - 0.5;
+      const dy = (e.clientY - rect.top) / rect.height - 0.5;
+      diffStage.style.transform = `rotateY(${dx * 4.5}deg) rotateX(${-dy * 4}deg)`;
+    });
+    rightStageEl.addEventListener('mouseleave', () => {
+      diffStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
   renderDiff('builder');
 })();

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -234,27 +234,74 @@
       </div>
     </section>
 
-    <!-- ==================== 05: OUR DIFFERENTIATION (5 PILLARS) ==================== -->
+    <!-- ==================== 05: OUR DIFFERENTIATION (40/60 SPLIT SHOWCASE) ==================== -->
     <section class="scene scene-dark" id="scene-diff" data-theme="dark" data-title="Our Differentiation">
       <div class="scene-inner">
-        <div class="section-header-row">
-          <div>
+        <div class="diff-split-shell">
+          <!-- LEFT SIDE (40%) -->
+          <div class="diff-left">
             <div class="eyebrow">05 · Our Differentiation</div>
             <h2 class="section-title">What Makes SmartSchool 360 <em>Different?</em></h2>
-            <p class="lead" style="margin-bottom:0">Five proposed architectural differentiators designed to move beyond rigid, one-size-fits-all school software.</p>
+            <p class="lead">Five proposed differentiators designed to move beyond rigid, one-size-fits-all school software.</p>
+
+            <nav class="diff-vnav" id="diff-vnav" aria-label="SmartSchool 360 Differentiators">
+              <button class="diff-vitem active" data-diff="builder" type="button" aria-pressed="true">
+                <span class="diff-vnum">01</span>
+                <span class="diff-vtext">
+                  <strong>School Builder</strong>
+                  <small>Custom branding, modules & structure per school</small>
+                </span>
+                <span class="diff-varrow" aria-hidden="true">→</span>
+              </button>
+              <button class="diff-vitem" data-diff="workflow" type="button" aria-pressed="false">
+                <span class="diff-vnum">02</span>
+                <span class="diff-vtext">
+                  <strong>No-Code Workflow Builder</strong>
+                  <small>Automate school operations without developers</small>
+                </span>
+                <span class="diff-varrow" aria-hidden="true">→</span>
+              </button>
+              <button class="diff-vitem" data-diff="family" type="button" aria-pressed="false">
+                <span class="diff-vnum">03</span>
+                <span class="diff-vtext">
+                  <strong>Unified Family Account</strong>
+                  <small>One parent login across multiple children & schools</small>
+                </span>
+                <span class="diff-varrow" aria-hidden="true">→</span>
+              </button>
+              <button class="diff-vitem" data-diff="ai" type="button" aria-pressed="false">
+                <span class="diff-vnum">04</span>
+                <span class="diff-vtext">
+                  <strong>AI School Assistant</strong>
+                  <small>Multilingual, privacy-first school intelligence</small>
+                </span>
+                <span class="diff-varrow" aria-hidden="true">→</span>
+              </button>
+              <button class="diff-vitem" data-diff="forms" type="button" aria-pressed="false">
+                <span class="diff-vnum">05</span>
+                <span class="diff-vtext">
+                  <strong>Dynamic Forms & Complaint Engine</strong>
+                  <small>Custom forms with SLA tracking & escalations</small>
+                </span>
+                <span class="diff-varrow" aria-hidden="true">→</span>
+              </button>
+            </nav>
           </div>
-          <span class="badge-future">Proposed Core Differentiators</span>
-        </div>
 
-        <div class="diff-tabs" id="diff-tabs">
-          <button class="diff-tab active" data-diff="builder" type="button"><small>01</small><strong>School Builder</strong></button>
-          <button class="diff-tab" data-diff="workflow" type="button"><small>02</small><strong>No-Code Workflow Builder</strong></button>
-          <button class="diff-tab" data-diff="family" type="button"><small>03</small><strong>Unified Family Account</strong></button>
-          <button class="diff-tab" data-diff="ai" type="button"><small>04</small><strong>AI School Assistant</strong></button>
-          <button class="diff-tab" data-diff="forms" type="button"><small>05</small><strong>Dynamic Form & Complaint</strong></button>
+          <!-- RIGHT SIDE (60%) -->
+          <div class="diff-right-stage" id="diff-right-stage">
+            <div class="diff-stage-grid" aria-hidden="true"></div>
+            <div class="diff-stage-header">
+              <span class="eyebrow" id="diff-stage-eyebrow" style="margin-bottom:0;">01 · Interactive Concept Preview</span>
+              <span class="badge-future" id="diff-stage-badge">Proposed Differentiator</span>
+            </div>
+            <div class="diff-3d-viewport" id="diff-stage"></div>
+            <div class="diff-stage-caption">
+              <p id="diff-stage-summary" style="font-size:0.88rem;opacity:0.84;max-width:480px;margin:0;"></p>
+              <span style="font-family:var(--font-mono);font-size:0.64rem;letter-spacing:0.1em;color:var(--gold-soft);text-transform:uppercase;">Click items ← to explore</span>
+            </div>
+          </div>
         </div>
-
-        <div class="diff-stage" id="diff-stage"></div>
       </div>
     </section>
 
@@ -777,7 +824,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="scenes.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="scenes.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
