@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSchool 360 — Product Concept Pitch | Albiorix Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="webgl-fallback-grid" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Executive Top Chrome -->
+  <header class="topbar" id="topbar">
+    <a href="#scene-01" class="brand-mark" aria-label="SmartSchool 360 Home">
+      <div class="brand-glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C8A96A" stroke-width="1.8">
+          <path d="M12 3L3 8l9 5 9-5-9-5z"/>
+          <path d="M6 10.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5"/>
+          <circle cx="12" cy="13" r="1.4" fill="#C8A96A"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">SmartSchool 360</div>
+        <div class="brand-sub">Albiorix Technology</div>
+      </div>
+    </a>
+
+    <div class="topbar-center">
+      <span class="concept-pill"><span class="pulse-dot"></span>Proposed Product Concept · Demo Data</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="drawer-open-btn" type="button" aria-label="Open scene index">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        Scenes
+      </button>
+      <button class="icon-btn" id="fullscreen-btn" type="button" aria-label="Toggle fullscreen presentation mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        Present
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Scene Jump Drawer -->
+  <div class="scene-drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="scene-drawer" id="scene-drawer" aria-label="Presentation Scenes">
+    <div class="drawer-header">
+      <div class="drawer-title">Presentation Index</div>
+      <button class="icon-btn" id="drawer-close-btn" type="button">Close</button>
+    </div>
+    <nav class="drawer-list" id="drawer-list"></nav>
+  </aside>
+
+  <!-- Floating Bottom Presentation Dock -->
+  <nav class="bottom-dock" aria-label="Scene navigation">
+    <button class="dock-arrow" id="prev-scene-btn" type="button" aria-label="Previous scene">←</button>
+    <div class="dock-dots" id="dock-dots"></div>
+    <div class="dock-counter" id="dock-counter">01 / 12</div>
+    <button class="dock-arrow" id="next-scene-btn" type="button" aria-label="Next scene">→</button>
+  </nav>
+
+  <main id="presentation">
+    <!-- ==================== 01: THE OPENING ==================== -->
+    <section class="scene scene-hero" id="scene-01" data-theme="dark" data-title="The Opening">
+      <div class="scene-inner">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="eyebrow">01 · Executive Product Concept Pitch</div>
+            <h1 class="hero-title">One School. One Platform. <em>Everything Connected.</em></h1>
+            <p class="lead">
+              Introducing <strong>SmartSchool 360</strong> — a proposed, configurable, multi-school SaaS ecosystem
+              uniting administrators, teachers, parents, and students inside a single calm, intelligent platform.
+            </p>
+            <div class="btn-row">
+              <button class="btn-primary" type="button" data-jump="scene-02">Begin Pitch Story →</button>
+              <button class="btn-secondary" type="button" data-jump="scene-04">Explore User Architecture</button>
+            </div>
+            <div class="hero-stakes">
+              <div class="stake-chip"><strong>Administration</strong><span>Command</span></div>
+              <div class="stake-chip"><strong>Teachers</strong><span>Workflow</span></div>
+              <div class="stake-chip"><strong>Parents</strong><span>Clarity</span></div>
+              <div class="stake-chip"><strong>Students</strong><span>Growth</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual-spacer">
+            <div class="hero-orbit-legend">
+              <div class="orbit-pill"><span class="orbit-dot" style="background:#C8A96A"></span>Admin Core</div>
+              <div class="orbit-pill"><span class="orbit-dot" style="background:#668B78"></span>Teacher Nodes</div>
+              <div class="orbit-pill"><span class="orbit-dot" style="background:#C87855"></span>Parent Access</div>
+              <div class="orbit-pill"><span class="orbit-dot" style="background:#F4F0E7"></span>Student Profiles</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: THE PROBLEM ==================== -->
+    <section class="scene scene-light" id="scene-02" data-theme="light" data-title="The Problem">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">02 · The Problem</div>
+            <h2 class="section-title">School Communication Is Everywhere. <em>Except in One Place.</em></h2>
+            <p class="lead" style="margin-bottom:0">
+              Schools rely on fragmented group chats, PDFs, spreadsheets, and phone calls. Critical updates drown in daily noise.
+            </p>
+          </div>
+          <div class="toggle-switch-wrap" role="tablist" aria-label="Chaos visualization mode">
+            <button class="toggle-pill-btn active" id="chaos-scattered-btn" type="button">Scattered Channels</button>
+            <button class="toggle-pill-btn" id="chaos-central-btn" type="button">Centralize into 360</button>
+          </div>
+        </div>
+
+        <div class="chaos-stage" id="chaos-stage">
+          <div class="chaos-grid-lines"></div>
+          <div class="chaos-center-hub">
+            <strong style="font-family:var(--font-display);font-size:1.35rem;">SmartSchool<br>360</strong>
+            <small>One Source of Truth</small>
+          </div>
+          <!-- 8 floating communication items populated by JS -->
+        </div>
+
+        <div class="problem-pains">
+          <div class="pain-item"><strong>Message Overload</strong><span>Parents mute noisy groups and miss urgent circulars, deadlines, and exam notices.</span></div>
+          <div class="pain-item"><strong>Manual Admin Friction</strong><span>Staff duplicate work across sheets, chat broadcasts, registers, and paper slips.</span></div>
+          <div class="pain-item"><strong>Zero Central Visibility</strong><span>No unified record across classes, departments, complaints, fees, or transport.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03: THE SOLUTION ==================== -->
+    <section class="scene scene-dark" id="scene-03" data-theme="dark" data-title="The Solution">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">03 · The Solution</div>
+            <h2 class="section-title">Everything a School Needs. <em>In One Digital Ecosystem.</em></h2>
+            <p class="lead" style="margin-bottom:0">Select any of the 12 proposed modules orbiting the SmartSchool 360 core to inspect its purpose and scope.</p>
+          </div>
+          <span class="demo-badge">Proposed Platform Modules</span>
+        </div>
+
+        <div class="ecosystem-layout">
+          <div class="orbit-stage" id="orbit-stage">
+            <svg class="orbit-svg" id="orbit-svg" viewBox="0 0 700 540" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="orbit-ring" style="width:290px;height:290px;"></div>
+            <div class="orbit-ring" style="width:455px;height:455px;"></div>
+            <div class="orbit-core">
+              <strong>SmartSchool<br>360 Core</strong>
+              <span>Multi-Tenant SaaS</span>
+            </div>
+            <!-- 12 clickable nodes injected by JS -->
+          </div>
+
+          <aside class="module-inspector" id="module-inspector">
+            <div class="inspector-meta">
+              <div class="inspector-icon" id="mod-icon">💬</div>
+              <span class="badge-mvp" id="mod-phase">MVP Core</span>
+            </div>
+            <h3 id="mod-title">Communication</h3>
+            <p id="mod-desc">Structured announcements, class circulars, and direct parent-teacher threads without noisy group chats.</p>
+            <div class="inspector-preview">
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.68rem;">
+                <span id="mod-metric-label">Primary Users</span>
+                <span id="mod-metric-value" style="color:var(--gold-soft)">Admin · Teachers · Parents</span>
+              </div>
+              <div class="preview-bar"><span id="mod-bar" style="width:88%"></span></div>
+            </div>
+            <ul class="inspector-list" id="mod-list"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04: THE USER TREE / ROLE ARCHITECTURE ==================== -->
+    <section class="scene scene-light" id="scene-04" data-theme="light" data-title="User Hierarchy & RBAC">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">04 · Multi-Tenant User Architecture</div>
+            <h2 class="section-title">One Platform. <em>Four Connected User Experiences.</em></h2>
+            <p class="lead" style="margin-bottom:0">Click any platform layer or role to inspect proposed permissions, visibility, and strict school-wise data separation.</p>
+          </div>
+          <span class="demo-badge">Proposed Architecture Requirement</span>
+        </div>
+
+        <div class="tree-layout">
+          <div class="tree-stage">
+            <div class="tenant-switcher">
+              <span style="font-family:var(--font-mono);font-size:0.66rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--charcoal-muted);margin-right:4px;">Preview Tenant:</span>
+              <button class="tenant-pill active" data-tenant="Greenfield Public School" type="button">Tenant A · Greenfield</button>
+              <button class="tenant-pill" data-tenant="Sunrise International School" type="button">Tenant B · Sunrise Intl</button>
+              <button class="tenant-pill" data-tenant="Little Scholars Academy" type="button">Tenant C · Little Scholars</button>
+            </div>
+
+            <div class="tree-diagram" id="user-tree-diagram">
+              <svg class="tree-svg-lines" id="tree-svg-lines"></svg>
+
+              <div class="tree-row">
+                <button class="tree-node root-node active" data-role="platform" type="button">
+                  <span class="tree-node-title">SMARTSCHOOL 360 — CENTRAL PLATFORM</span>
+                  <span class="tree-node-sub">Multi-Tenant SaaS Control Plane</span>
+                </button>
+              </div>
+
+              <div class="tree-row">
+                <button class="tree-node tenant-node" data-role="tenant" type="button">
+                  <span class="tree-node-title" id="tree-tenant-label">SCHOOL TENANT · Greenfield Public School</span>
+                  <span class="tree-node-sub">Isolated Database Scope · Custom Branding & Modules</span>
+                </button>
+              </div>
+
+              <div class="tree-groups">
+                <div class="tree-group-col">
+                  <button class="tree-node" data-role="admin_group" type="button">
+                    <span class="tree-node-title">SCHOOL ADMIN</span>
+                    <span class="tree-node-sub">4 Sub-roles</span>
+                  </button>
+                  <div class="tree-leaf-grid">
+                    <button class="tree-leaf" data-role="principal" type="button">Principal</button>
+                    <button class="tree-leaf" data-role="admin_staff" type="button">Admin Staff</button>
+                    <button class="tree-leaf" data-role="accounts_staff" type="button">Accounts Staff</button>
+                    <button class="tree-leaf" data-role="transport_mgr" type="button">Transport Manager</button>
+                  </div>
+                </div>
+
+                <div class="tree-group-col">
+                  <button class="tree-node" data-role="teachers_group" type="button">
+                    <span class="tree-node-title">TEACHERS</span>
+                    <span class="tree-node-sub">2 Sub-roles</span>
+                  </button>
+                  <div class="tree-leaf-grid">
+                    <button class="tree-leaf" data-role="class_teacher" type="button">Class Teacher</button>
+                    <button class="tree-leaf" data-role="subject_teacher" type="button">Subject Teacher</button>
+                  </div>
+                </div>
+
+                <div class="tree-group-col">
+                  <button class="tree-node" data-role="parents_group" type="button">
+                    <span class="tree-node-title">PARENTS</span>
+                    <span class="tree-node-sub">2 Linked</span>
+                  </button>
+                  <div class="tree-leaf-grid">
+                    <button class="tree-leaf" data-role="parent_1" type="button">Parent 1 (Primary)</button>
+                    <button class="tree-leaf" data-role="parent_2" type="button">Parent 2 (Secondary)</button>
+                  </div>
+                </div>
+
+                <div class="tree-group-col">
+                  <button class="tree-node" data-role="students_group" type="button">
+                    <span class="tree-node-title">STUDENTS</span>
+                    <span class="tree-node-sub">2 Views</span>
+                  </button>
+                  <div class="tree-leaf-grid">
+                    <button class="tree-leaf" data-role="student_profile" type="button">Student Profile</button>
+                    <button class="tree-leaf" data-role="academic_record" type="button">Academic Record</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="role-inspector" id="role-inspector">
+            <div class="role-scope" id="role-scope">Platform Architecture</div>
+            <h3 id="role-title">Central SaaS Platform</h3>
+            <p id="role-summary" style="font-size:0.86rem;opacity:0.84;margin-bottom:10px;">
+              Hosts shared application logic while isolating each school's records, users, and configuration.
+            </p>
+            <div class="role-block">
+              <div class="role-block-label">Access & Permissions (RBAC)</div>
+              <ul id="role-access"></ul>
+            </div>
+            <div class="role-block">
+              <div class="role-block-label">Key Actions</div>
+              <ul id="role-actions"></ul>
+            </div>
+            <div class="role-block">
+              <div class="role-block-label">Data Visibility</div>
+              <ul id="role-visibility"></ul>
+            </div>
+          </aside>
+        </div>
+
+        <div class="security-strip">
+          <div class="security-pill">Strict Tenant Isolation<span>Proposed Req.</span></div>
+          <div class="security-pill">Role-Based Access<span>RBAC Model</span></div>
+          <div class="security-pill">Secure Authentication<span>JWT / SSO</span></div>
+          <div class="security-pill">Encrypted Data<span>At Rest & Transit</span></div>
+          <div class="security-pill">Audit Logging<span>Full Traceability</span></div>
+          <div class="security-pill">Parent-Child Linking<span>Verified Mapping</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05: THE PARENT EXPERIENCE ==================== -->
+    <section class="scene scene-dark" id="scene-05" data-theme="dark" data-title="Parent Experience">
+      <div class="scene-inner">
+        <div class="parent-layout">
+          <div class="phone-wrap">
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-status">
+                  <span>09:41</span>
+                  <span style="color:var(--terracotta-deep);font-weight:700;">DEMO · GREENFIELD</span>
+                </div>
+                <div class="phone-header-card">
+                  <div class="child-avatar">AM</div>
+                  <div>
+                    <strong style="display:block;font-size:0.95rem;">Aarav Mehta</strong>
+                    <span style="font-size:0.72rem;opacity:0.8;">Grade 6-B · Roll #14 · Greenfield Public</span>
+                  </div>
+                </div>
+                <div class="phone-detail-view" id="phone-detail-view">
+                  <!-- Dynamically updated when user selects a Parent module -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">05 · The Parent Experience</div>
+            <h2 class="section-title">Parents Stay Connected. <em>Without WhatsApp Chaos.</em></h2>
+            <p class="lead">One calm mobile hub replacing dozens of noisy groups. Click any module below to preview the live fictional student screen.</p>
+            <div style="margin-bottom:16px;"><span class="demo-badge">Fictional Student & School · DEMO</span></div>
+            <div class="parent-module-grid" id="parent-module-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06: THE TEACHER EXPERIENCE ==================== -->
+    <section class="scene scene-light" id="scene-06" data-theme="light" data-title="Teacher Experience">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">06 · The Teacher Experience</div>
+            <h2 class="section-title">Less Administration. <em>More Time for Teaching.</em></h2>
+            <p class="lead" style="margin-bottom:0">An intuitive 7-step classroom workflow designed to finish daily updates in minutes.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn-primary" id="teacher-play-btn" type="button">▶ Play Workflow</button>
+            <span class="demo-badge">DEMO Preview</span>
+          </div>
+        </div>
+
+        <div class="workflow-track" id="workflow-track"></div>
+
+        <div class="teacher-panel">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta-deep);margin-bottom:6px;" id="tw-step-tag">Step 01 of 07</div>
+            <h3 style="font-family:var(--font-display);font-size:2.1rem;font-weight:500;color:var(--forest);margin-bottom:10px;" id="tw-title">Teacher Login</h3>
+            <p id="tw-desc" style="font-size:0.95rem;color:var(--charcoal-muted);margin-bottom:20px;"></p>
+            <div class="btn-row">
+              <button class="btn-secondary" id="tw-prev-btn" type="button">← Previous Step</button>
+              <button class="btn-secondary" id="tw-next-btn" type="button">Next Step →</button>
+            </div>
+          </div>
+          <div class="teacher-preview-card" id="tw-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07: THE SCHOOL ADMIN EXPERIENCE ==================== -->
+    <section class="scene scene-dark" id="scene-07" data-theme="dark" data-title="Admin Dashboard">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">07 · The School Admin Experience</div>
+            <h2 class="section-title">Complete Control. <em>One Smart Dashboard.</em></h2>
+            <p class="lead" style="margin-bottom:0">Explore how principals and administrative staff oversee academics, finance, operations, and permissions.</p>
+          </div>
+          <span class="demo-badge">Illustrative DEMO Dashboard</span>
+        </div>
+
+        <div class="admin-shell">
+          <aside class="admin-sidebar" id="admin-sidebar"></aside>
+          <div class="admin-main" id="admin-main"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08: DYNAMIC SCHOOL CONFIGURATION ==================== -->
+    <section class="scene scene-light" id="scene-08" data-theme="light" data-title="Dynamic Configuration">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">08 · Key Differentiator</div>
+            <h2 class="section-title">Every School Is Different. <em>The Platform Adapts.</em></h2>
+            <p class="lead" style="margin-bottom:0">Switch between three fictional schools and toggle modules live to see multi-tenant adaptability in action.</p>
+          </div>
+          <span class="demo-badge">Interactive Multi-Tenant Demo</span>
+        </div>
+
+        <div class="config-layout">
+          <div>
+            <div class="school-tabs" id="school-tabs"></div>
+            <div style="margin-top:22px;padding:18px 20px;border-radius:14px;background:rgba(16,43,39,0.06);border:1px solid var(--dark-hairline);">
+              <strong style="display:block;font-family:var(--font-display);font-size:1.35rem;color:var(--forest);">One Core Platform. Multiple Configurable School Experiences.</strong>
+              <p style="font-size:0.84rem;color:var(--charcoal-muted);margin-top:4px;">Every school independently customizes its workspace without separate codebases.</p>
+            </div>
+            <div class="custom-axes">
+              <span class="axis-chip">Logo</span>
+              <span class="axis-chip">Branding</span>
+              <span class="axis-chip">Modules</span>
+              <span class="axis-chip">Academic Structure</span>
+              <span class="axis-chip">Classes & Divisions</span>
+              <span class="axis-chip">Permissions</span>
+              <span class="axis-chip">Languages</span>
+              <span class="axis-chip">Notification Prefs</span>
+              <span class="axis-chip">Forms & Fields</span>
+            </div>
+          </div>
+
+          <div class="config-panel" id="config-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 09: THE COMPLETE INFORMATION FLOW ==================== -->
+    <section class="scene scene-dark" id="scene-09" data-theme="dark" data-title="Information Flow">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">09 · End-to-End Flow</div>
+            <h2 class="section-title">One Update. The Right People. <em>Instantly Connected.</em></h2>
+            <p class="lead" style="margin-bottom:0">Trace how everyday classroom updates move cleanly from teacher action to parent awareness and admin analytics.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn-secondary flow-mode-btn active" data-flow="homework" type="button" style="border-color:var(--gold);background:rgba(200,169,106,0.16);">Homework Flow</button>
+            <button class="btn-secondary flow-mode-btn" data-flow="attendance" type="button">Attendance Flow</button>
+            <button class="btn-primary" id="flow-play-btn" type="button">▶ Animate Pulse</button>
+          </div>
+        </div>
+
+        <div class="flow-stage">
+          <div class="flow-nodes-row" id="flow-nodes-row"></div>
+          <div id="flow-caption" style="margin-top:24px;padding-top:18px;border-top:1px solid var(--ivory-hairline);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <span style="font-size:0.9rem;opacity:0.86;" id="flow-caption-text">Click any step or press "Animate Pulse" to trace the signal path.</span>
+            <span class="badge-mvp">No Manual Forwarding Required</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10: AI-POWERED SCHOOL INTELLIGENCE ==================== -->
+    <section class="scene scene-dark" id="scene-10" data-theme="dark" data-title="AI Intelligence">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">10 · Future-Ready Intelligence</div>
+            <h2 class="section-title">Making School Operations <em>Smarter.</em></h2>
+            <p class="lead" style="margin-bottom:0">Proposed AI capabilities layered gracefully on top of clean structured school data — clearly separated from the initial MVP.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="badge-mvp">Phase 2 · Core MVP</span>
+            <span class="badge-future">Future AI Roadmap</span>
+          </div>
+        </div>
+
+        <div class="ai-grid" id="ai-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 11: BUSINESS OPPORTUNITY & REVENUE MODEL ==================== -->
+    <section class="scene scene-light" id="scene-11" data-theme="light" data-title="Business & Revenue Model">
+      <div class="scene-inner">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow">11 · Commercial Opportunity</div>
+            <h2 class="section-title">An Opportunity to Build a <em>Scalable SaaS Business.</em></h2>
+            <p class="lead" style="margin-bottom:0">Designed for small, medium, large, and premium/international schools with recurring per-student subscription economics.</p>
+          </div>
+          <span class="demo-badge">Initial Assumptions · Validation Required</span>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <span class="eyebrow" style="margin-bottom:4px;font-size:0.62rem;">Starter · Small Schools</span>
+            <div class="price-amount">₹20<span style="font-size:0.95rem;font-family:var(--font-sans);opacity:0.65;"> /student/mo</span></div>
+            <p style="font-size:0.82rem;color:var(--charcoal-muted);">Core communication, attendance, homework & notices.</p>
+          </div>
+          <div class="price-card featured">
+            <span class="eyebrow" style="margin-bottom:4px;font-size:0.62rem;">Growth · Medium Schools</span>
+            <div class="price-amount">₹35<span style="font-size:0.95rem;font-family:var(--font-sans);opacity:0.7;"> /student/mo</span></div>
+            <p style="font-size:0.82rem;opacity:0.84;">Adds exams, results, fees, events & role permissions.</p>
+          </div>
+          <div class="price-card">
+            <span class="eyebrow" style="margin-bottom:4px;font-size:0.62rem;">Premium · Large Schools</span>
+            <div class="price-amount">₹50<span style="font-size:0.95rem;font-family:var(--font-sans);opacity:0.65;"> /student/mo</span></div>
+            <p style="font-size:0.82rem;color:var(--charcoal-muted;">Full suite including transport, sports, gallery & AI roadmap.</p>
+          </div>
+          <div class="price-card">
+            <span class="eyebrow" style="margin-bottom:4px;font-size:0.62rem;">Enterprise · School Groups</span>
+            <div class="price-amount" style="font-size:1.95rem;padding-top:4px;">Custom</div>
+            <p style="font-size:0.82rem;color:var(--charcoal-muted);">Multi-campus governance, custom integrations & dedicated SLA.</p>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">Interactive Scenario Explorer (Illustrative Only)</div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Number of Schools</span><strong id="val-schools">25</strong></div>
+              <input type="range" id="range-schools" min="1" max="200" value="25" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Avg. Students per School</span><strong id="val-students">600</strong></div>
+              <input type="range" id="range-students" min="100" max="2500" step="50" value="600" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label-row"><span>Monthly Price per Student</span><strong id="val-price">₹35</strong></div>
+              <input type="range" id="range-price" min="15" max="80" step="5" value="35" />
+            </div>
+            <p style="font-size:0.74rem;opacity:0.68;margin-top:8px;">
+              Note: All figures are illustrative scenarios for boardroom discussion — not revenue forecasts. Pricing requires market validation.
+            </p>
+          </div>
+
+          <div class="calc-results">
+            <div class="result-tile">
+              <small>Total Active Students</small>
+              <strong id="out-total-students">15,000</strong>
+            </div>
+            <div class="result-tile">
+              <small>Estimated MRR</small>
+              <strong id="out-mrr">₹5,25,000</strong>
+            </div>
+            <div class="result-tile" style="grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <small>Estimated Annual Recurring Revenue (ARR)</small>
+                <strong id="out-arr" style="font-size:clamp(2rem,3.6vw,3rem);">₹63,00,000</strong>
+              </div>
+              <div id="rev-bars" style="display:flex;align-items:flex-end;gap:8px;height:68px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 12: THE ROADMAP & MANAGEMENT DECISION ==================== -->
+    <section class="scene scene-dark" id="scene-12" data-theme="dark" data-title="Roadmap & Decision">
+      <div class="scene-inner">
+        <div class="eyebrow">12 · Proposed Roadmap & Decision</div>
+        <h2 class="section-title">From Product Vision to <em>Market Opportunity.</em></h2>
+        <p class="lead">A disciplined 6-phase approach to validate demand, ship a focused MVP, pilot with partner schools, and scale responsibly.</p>
+
+        <div class="roadmap-grid">
+          <div class="phase-card"><small>PHASE 01</small><h4>Discovery & Validation</h4><p>Interview school leaders, parents & teachers; validate pricing & pain points.</p></div>
+          <div class="phase-card"><small>PHASE 02</small><h4>MVP Development</h4><p>Build multi-tenant core, Admin web, Parent & Teacher apps.</p></div>
+          <div class="phase-card"><small>PHASE 03</small><h4>Pilot Schools</h4><p>Deploy with selected schools to test real classroom workflows.</p></div>
+          <div class="phase-card"><small>PHASE 04</small><h4>Refinement</h4><p>Iterate usability, onboarding, notification reliability & reports.</p></div>
+          <div class="phase-card"><small>PHASE 05</small><h4>Commercial Launch</h4><p>Launch tiered SaaS subscriptions with onboarding playbooks.</p></div>
+          <div class="phase-card"><small>PHASE 06</small><h4>Regional Scale</h4><p>Expand across cities, school groups & future AI capabilities.</p></div>
+        </div>
+
+        <div style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--emerald-light);margin-bottom:10px;">Recommended MVP Modules (10)</div>
+        <div class="mvp-checklist">
+          <span class="mvp-chip">✓ School Admin Dashboard</span>
+          <span class="mvp-chip">✓ Parent App</span>
+          <span class="mvp-chip">✓ Teacher App</span>
+          <span class="mvp-chip">✓ Student Management</span>
+          <span class="mvp-chip">✓ Homework & Circulars</span>
+          <span class="mvp-chip">✓ Attendance</span>
+          <span class="mvp-chip">✓ Results</span>
+          <span class="mvp-chip">✓ Notifications</span>
+          <span class="mvp-chip">✓ Dynamic Module Configuration</span>
+          <span class="mvp-chip">✓ Multi-School SaaS Foundation</span>
+        </div>
+
+        <div class="closing-statement">
+          <blockquote>
+            "Let's Build More Than a School App.<br />
+            <em>Let's Build the Digital Operating System for Schools.</em>"
+          </blockquote>
+          <div class="closing-signoff">Albiorix Technology · Proposed Product Concept</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reliable CDN Libraries with Graceful Fallbacks -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
