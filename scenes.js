@@ -311,11 +311,13 @@
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
-    // ---- Camera Targets per Scene Index (0..11) ----
+    // ---- Camera Targets per Scene Index (0..16) ----
     const targets = [
       { cam: [6.4, 5.1, 12.2], pos: [3.1, -0.35, 0], lattice: 0.0 },
       { cam: [0.0, 6.2, 14.5], pos: [0.0, -0.9, -2.5], lattice: 0.08 },
+      { cam: [-4.8, 5.2, 13.8], pos: [1.8, -0.6, -2.2], lattice: 0.1 },
       { cam: [-5.5, 4.8, 12.5], pos: [2.2, -0.4, -1.5], lattice: 0.14 },
+      { cam: [4.2, 4.6, 11.4], pos: [-2.1, -0.5, -1.4], lattice: 0.24 },
       { cam: [0.0, 8.2, 11.2], pos: [0.0, -0.8, -1.5], lattice: 0.06 },
       { cam: [-6.0, 4.2, 11.8], pos: [-2.8, -0.6, -2.0], lattice: 0.08 },
       { cam: [5.4, 5.6, 13.4], pos: [2.5, -0.8, -2.0], lattice: 0.06 },
@@ -323,8 +325,11 @@
       { cam: [0.0, 7.2, 13.6], pos: [0.0, -0.8, -2.6], lattice: 0.06 },
       { cam: [4.8, 4.2, 11.8], pos: [0.8, -0.6, -1.5], lattice: 0.24 },
       { cam: [0.0, 3.8, 9.8], pos: [0.0, -0.7, -0.8], lattice: 0.36 },
+      { cam: [-4.2, 5.0, 12.8], pos: [1.6, -0.7, -2.0], lattice: 0.12 },
+      { cam: [5.1, 4.5, 11.6], pos: [2.2, -0.4, -1.2], lattice: 0.26 },
       { cam: [-4.5, 5.5, 13.2], pos: [2.0, -0.9, -2.0], lattice: 0.08 },
       { cam: [5.6, 4.8, 11.4], pos: [2.4, -0.4, -1.2], lattice: 0.22 },
+      { cam: [0.0, 4.4, 10.6], pos: [0.0, -0.5, -1.4], lattice: 0.34 },
     ];
 
     let mouseX = 0;

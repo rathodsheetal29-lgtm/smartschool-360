@@ -2163,3 +2163,598 @@ input[type="range"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================================
+   STRATEGIC PITCH UPGRADE — MARKET REALITY, 5 DIFFERENTIATORS, MATRIX,
+   WHY ALBIORIX, MULTI-TENANT DIAGRAM & FINAL MANAGEMENT PITCH
+   ============================================================================ */
+
+/* Market Reality Ecosystem */
+.market-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.market-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.market-cap-chip {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--ivory-card);
+  border: 1px solid var(--dark-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--forest);
+}
+
+.market-cap-chip span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--charcoal-muted);
+  white-space: nowrap;
+}
+
+.competitor-panel {
+  background: var(--forest);
+  color: var(--ivory);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  border: 1px solid var(--gold-hairline);
+  box-shadow: var(--shadow-lg);
+}
+
+.competitor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.comp-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: rgba(244, 240, 231, 0.08);
+  border: 1px solid var(--ivory-hairline);
+  color: var(--ivory);
+}
+
+.market-thesis {
+  margin-top: 22px;
+  padding: 22px 26px;
+  border-left: 3px solid var(--gold);
+  background: rgba(16, 43, 39, 0.055);
+  border-radius: 0 14px 14px 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.32;
+  color: var(--forest);
+}
+
+/* 5 Differentiators Tabs & Studio */
+.diff-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.diff-tab {
+  padding: 14px 14px;
+  border-radius: 14px;
+  background: rgba(244, 240, 231, 0.06);
+  border: 1px solid var(--ivory-hairline);
+  color: var(--ivory);
+  text-align: left;
+  transition: all 0.25s var(--ease-out);
+}
+
+.diff-tab:hover {
+  border-color: var(--gold-hairline);
+  background: rgba(200, 169, 106, 0.1);
+}
+
+.diff-tab.active {
+  background: var(--gold);
+  color: var(--forest-deep);
+  border-color: var(--gold);
+  box-shadow: 0 14px 32px rgba(200, 169, 106, 0.24);
+}
+
+.diff-tab small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  opacity: 0.78;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.diff-tab strong {
+  font-size: 0.86rem;
+  line-height: 1.2;
+  display: block;
+}
+
+.diff-stage {
+  background: rgba(9, 26, 23, 0.82);
+  border: 1px solid var(--gold-hairline);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  box-shadow: var(--shadow-lg);
+  min-height: 410px;
+}
+
+.diff-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Builder preview */
+.builder-preview-shell {
+  background: var(--ivory-card);
+  color: var(--charcoal);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--dark-hairline);
+}
+
+.builder-brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 11px;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+  transition: background 0.3s ease;
+}
+
+.swatch-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.color-swatch-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.color-swatch-btn.active {
+  transform: scale(1.16);
+  border-color: var(--gold);
+}
+
+/* Node-based Workflow Builder */
+.wf-builder-nodes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.wf-bnode {
+  flex: 1;
+  min-width: 116px;
+  padding: 13px 12px;
+  border-radius: 12px;
+  background: rgba(16, 43, 39, 0.9);
+  border: 1px solid var(--ivory-hairline);
+  color: var(--ivory);
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.wf-bnode.active,
+.wf-bnode:hover {
+  border-color: var(--gold);
+  background: rgba(200, 169, 106, 0.2);
+}
+
+.wf-bnode small {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: var(--gold-soft);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.wf-bnode strong {
+  font-size: 0.78rem;
+  display: block;
+}
+
+/* Unified Family Account */
+.family-children-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.child-switch-btn {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(244, 240, 231, 0.08);
+  border: 1px solid var(--ivory-hairline);
+  color: var(--ivory);
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.child-switch-btn.active {
+  background: var(--gold);
+  color: var(--forest-deep);
+  border-color: var(--gold);
+}
+
+.child-switch-btn strong {
+  display: block;
+  font-size: 0.84rem;
+}
+
+.child-switch-btn span {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+/* AI Assistant Chat */
+.ai-chat-shell {
+  background: var(--ivory-card);
+  color: var(--charcoal);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ai-bubble {
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  max-width: 92%;
+}
+
+.ai-bubble.user {
+  align-self: flex-end;
+  background: var(--forest);
+  color: var(--ivory);
+  border-bottom-right-radius: 4px;
+}
+
+.ai-bubble.bot {
+  align-self: flex-start;
+  background: #FFFFFF;
+  color: var(--charcoal);
+  border: 1px solid var(--dark-hairline);
+  border-bottom-left-radius: 4px;
+}
+
+.lang-pill-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lang-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  border: 1px solid var(--ivory-hairline);
+  background: rgba(244, 240, 231, 0.08);
+  color: var(--ivory);
+}
+
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--forest-deep);
+  border-color: var(--gold);
+}
+
+/* Dynamic Form & Complaint Builder */
+.form-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.form-type-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  border: 1px solid var(--ivory-hairline);
+  background: rgba(244, 240, 231, 0.08);
+  color: var(--ivory);
+}
+
+.form-type-btn.active {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.form-field-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #FFFFFF;
+  border: 1px solid var(--dark-hairline);
+  color: var(--charcoal);
+  font-size: 0.8rem;
+  margin-bottom: 7px;
+}
+
+/* Competitive Matrix */
+.matrix-wrap {
+  background: var(--ivory-card);
+  border: 1px solid var(--dark-hairline);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  box-shadow: var(--shadow-md);
+}
+
+.matrix-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--dark-hairline);
+  font-size: 0.86rem;
+}
+
+.matrix-table th {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.matrix-table th.col-ss {
+  background: #1B463F;
+  color: var(--gold-soft);
+}
+
+.matrix-table td.col-ss {
+  background: rgba(200, 169, 106, 0.09);
+  font-weight: 600;
+  color: var(--forest);
+}
+
+.m-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.m-std {
+  background: rgba(16, 43, 39, 0.08);
+  color: var(--charcoal-muted);
+}
+
+.m-some {
+  background: rgba(102, 139, 120, 0.16);
+  color: var(--forest);
+}
+
+.m-target {
+  background: rgba(200, 169, 106, 0.24);
+  color: var(--forest-deep);
+  border: 1px solid rgba(200, 169, 106, 0.55);
+}
+
+.m-prop {
+  background: rgba(200, 120, 85, 0.18);
+  color: var(--terracotta-deep);
+  border: 1px solid rgba(200, 120, 85, 0.42);
+}
+
+.matrix-note {
+  margin-top: 14px;
+  font-size: 0.76rem;
+  color: var(--charcoal-muted);
+  font-style: italic;
+}
+
+/* Why Albiorix Capability Ecosystem */
+.albiorix-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.cap-web {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cap-card {
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: rgba(16, 43, 39, 0.82);
+  border: 1px solid var(--gold-hairline);
+  text-align: center;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease;
+}
+
+.cap-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.cap-card strong {
+  display: block;
+  font-size: 0.88rem;
+  margin-top: 6px;
+}
+
+.cap-card span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
+  text-transform: uppercase;
+}
+
+.shift-box {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: rgba(9, 26, 23, 0.82);
+  border: 1px solid var(--gold-hairline);
+  box-shadow: var(--shadow-lg);
+}
+
+.shift-arrow {
+  display: inline-block;
+  margin: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* Multi-tenant SaaS diagram in Revenue section */
+.mt-diagram {
+  margin-bottom: 24px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--ivory-card);
+  border: 1px solid var(--dark-hairline);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.mt-tenants-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.mt-tenant-box {
+  padding: 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 43, 39, 0.16);
+  font-size: 0.8rem;
+}
+
+.mt-tenant-box strong {
+  display: block;
+  color: var(--forest);
+}
+
+.mt-tenant-box span {
+  font-size: 0.68rem;
+  color: var(--charcoal-muted);
+}
+
+/* Strategic Priorities Trio */
+.priority-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.priority-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(200, 169, 106, 0.12);
+  border: 1px solid var(--gold);
+}
+
+.priority-card small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-soft);
+}
+
+.priority-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  margin-top: 4px;
+}
+
+/* Final Pitch Scene */
+.final-pitch-scene {
+  min-height: 100vh;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, rgba(23, 59, 53, 0.72), rgba(9, 26, 23, 0.96));
+}
+
+.final-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin: 28px 0 38px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+@media (max-width: 1080px) {
+  .market-grid,
+  .diff-split,
+  .albiorix-grid {
+    grid-template-columns: 1fr;
+  }
+  .diff-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mt-tenants-row,
+  .priority-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .market-cap-grid,
+  .cap-web,
+  .family-children-row,
+  .diff-tabs,
+  .mt-tenants-row,
+  .priority-trio {
+    grid-template-columns: 1fr;
+  }
+}
